@@ -1,0 +1,36 @@
+# Copyright (C) 2026 Jorge Andre Castro
+# GPL-2.0-or-later
+[package]
+name = "embedded-laws-f32"
+version = "0.1.0"
+edition = "2024"
+authors = ["Jorge Andre Castro <georgeandrec@gmail.com>"]
+description = "Lois de probabilité (gaussienne, normale, exponentielle) en f32, no_std, sans libm"
+license = "GPL-2.0-or-later"
+repository = "https://github.com/jorgeandrecastro/embedded-laws-f32"
+readme = "README.md"
+keywords = ["no_std", "embedded", "probability", "gaussian", "f32"]
+categories = ["no-std", "embedded", "algorithms"]
+
+autolib      = false
+autobins     = false
+autoexamples = false
+autotests    = false
+autobenches  = false
+
+[lib]
+name = "embedded_laws_f32"
+path = "src/lib.rs"
+
+[[test]]
+name = "basic"
+path = "test/basic.rs"
+
+[dependencies]
+embedded-exp-f32 = "0.1"  # e^x en f32, no_std
+embedded-f32-sqrt = "0.2" # sqrt en f32, no_std
+
+[features]
+# Aucune feature nécessaire pour l'instant : toutes les fonctions ne dépendent
+# que de core (+ embedded-exp-f32 / embedded-f32-sqrt), comme exp_f32.
+default = []
