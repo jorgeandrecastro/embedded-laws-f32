@@ -6,10 +6,10 @@ use embedded_exp_f32::exp_f32;
 use embedded_f32_sqrt::sqrt;
 
 // ------------------------------------------------------------
-// 1. Approximations sans libm
+// 1. Approximations without libm
 // ------------------------------------------------------------
 
-/// Approximation de sin(x) par série de Taylor (précision ~1e-5 sur [-π,π])
+/// Approximation of sin(x) using a Taylor series (accuracy ~1e-5 on [-π,π])
 fn sin_approx(x: f32) -> f32 {
     let mut x = x % (2.0 * core::f32::consts::PI);
     if x > core::f32::consts::PI { x -= 2.0 * core::f32::consts::PI; }
@@ -21,7 +21,7 @@ fn sin_approx(x: f32) -> f32 {
     x - x3 / 6.0 + x5 / 120.0 - x7 / 5040.0
 }
 
-/// Approximation de cos(x) par série de Taylor (précision ~1e-5 sur [-π,π])
+/// Approximation of cos(x) using a Taylor series (accuracy ~1e-5 on [-π,π])
 fn cos_approx(x: f32) -> f32 {
     let mut x = x % (2.0 * core::f32::consts::PI);
     if x > core::f32::consts::PI { x -= 2.0 * core::f32::consts::PI; }
@@ -32,7 +32,7 @@ fn cos_approx(x: f32) -> f32 {
     1.0 - x2 / 2.0 + x4 / 24.0 - x6 / 720.0
 }
 
-/// Approximation de ln(x) pour x > 0 (erreur < 1e-4)
+/// Approximation of ln(x) for x > 0 (error < 1e-4)
 fn ln_approx(x: f32) -> f32 {
     if x <= 0.0 { return -core::f32::INFINITY; }
     let z = (x - 1.0) / (x + 1.0);
@@ -46,10 +46,10 @@ fn ln_approx(x: f32) -> f32 {
 }
 
 // ------------------------------------------------------------
-// 2. Lois de probabilité
+// 2. Probability distributions
 // ------------------------------------------------------------
 
-/// Densité de probabilité (PDF) de la loi normale N(μ, σ²)
+/// Probability density function (PDF) of the normal distribution N(μ, σ²)
 pub fn gaussian_pdf(x: f32, mu: f32, sigma: f32) -> f32 {
     if sigma <= 0.0 { return 0.0; }
     let z = (x - mu) / sigma;
@@ -57,7 +57,7 @@ pub fn gaussian_pdf(x: f32, mu: f32, sigma: f32) -> f32 {
     inv_sqrt_2pi / sigma * exp_f32(-0.5 * z * z)
 }
 
-/// Approximation de erf(x) (Abramowitz & Stegun)
+/// Approximation of erf(x) (Abramowitz & Stegun)
 fn erf_approx(x: f32) -> f32 {
     if x < 0.0 { return -erf_approx(-x); }
     let a1 = 0.254829592;
@@ -71,20 +71,20 @@ fn erf_approx(x: f32) -> f32 {
     1.0 - y * exp_f32(-x * x)
 }
 
-/// Fonction de répartition (CDF) de la loi normale centrée réduite N(0,1)
+/// Cumulative distribution function (CDF) of the standard normal distribution N(0,1)
 pub fn normal_cdf(x: f32) -> f32 {
     let inv_sqrt2 = 0.7071067812;
     0.5 * (1.0 + erf_approx(x * inv_sqrt2))
 }
 
-/// Quantile (inverse CDF) de la loi normale centrée réduite.
-/// Utilise la méthode de Newton avec une initialisation robuste.
+/// Quantile (inverse CDF) of the standard normal distribution.
+/// Uses Newton's method with a robust initial guess.
 pub fn normal_quantile(p: f32) -> f32 {
     if p <= 0.0 { return -core::f32::INFINITY; }
     if p >= 1.0 { return  core::f32::INFINITY; }
     if p == 0.5 { return 0.0; }
 
-    // Initialisation : approximation asymptotique de la CDF inverse
+    // Initialization: asymptotic approximation of the inverse CDF
     let mut x = if p < 0.5 {
         let r = sqrt(-2.0 * ln_approx(p)).unwrap_or(1.0);
         -r
@@ -92,10 +92,10 @@ pub fn normal_quantile(p: f32) -> f32 {
         let r = sqrt(-2.0 * ln_approx(1.0 - p)).unwrap_or(1.0);
         r
     };
-    // Limiter pour éviter les extrêmes trop grands (Newton va corriger)
+    // Clamp to avoid overly large extremes (Newton will correct)
     x = x.clamp(-8.0, 8.0);
 
-    // Newton-Raphson : x_{n+1} = x_n - (CDF(x_n) - p) / PDF(x_n)
+    // Newton-Raphson: x_{n+1} = x_n - (CDF(x_n) - p) / PDF(x_n)
     for _ in 0..10 {
         let cdf = normal_cdf(x);
         let pdf = gaussian_pdf(x, 0.0, 1.0);
@@ -103,14 +103,14 @@ pub fn normal_quantile(p: f32) -> f32 {
         let dx = (cdf - p) / pdf;
         x = x - dx;
         if dx.abs() < 1e-6 { break; }
-        // Sécurité : éviter de sortir de l'intervalle raisonnable
+        // Safety: stay within a reasonable range
         if x > 8.0 { x = 8.0; break; }
         if x < -8.0 { x = -8.0; break; }
     }
     x
 }
 
-/// Générateur Box‑Muller (deux normales indépendantes à partir de deux uniforms)
+/// Box‑Muller generator (two independent normals from two uniforms)
 pub fn box_muller(u1: f32, u2: f32) -> (f32, f32) {
     let eps = 1e-10;
     let r = sqrt(-2.0 * ln_approx(u1.max(eps))).unwrap_or(0.0);
@@ -118,7 +118,7 @@ pub fn box_muller(u1: f32, u2: f32) -> (f32, f32) {
     (r * cos_approx(theta), r * sin_approx(theta))
 }
 
-/// Loi exponentielle (densité)
+/// Exponential distribution (density)
 pub fn exponential_pdf(x: f32, rate: f32) -> f32 {
     if x < 0.0 || rate <= 0.0 { 0.0 } else { rate * exp_f32(-rate * x) }
 }

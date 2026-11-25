@@ -5,47 +5,47 @@
 [![docs.rs](https://img.shields.io/docsrs/embedded-laws-f32)](https://docs.rs/embedded-laws-f32)
 [![License](https://img.shields.io/crates/l/embedded-laws-f32.svg)](https://github.com/jorgeandrecastro/embedded-laws-f32/blob/main/LICENSE)
 
-Lois de probabilité (gaussienne, normale, exponentielle) en `f32`, `no_std`, sans `libm`.
+Probability distributions (Gaussian, normal, exponential) in `f32`, `no_std`, without `libm`.
 
-Pensé pour les cibles embarquées (microcontrôleurs) : aucune dépendance à la
-libc/libm, pas d'allocation. Les fonctions transcendantes (`exp`, `sqrt`)
-sont fournies par [`embedded-exp-f32`](https://crates.io/crates/embedded-exp-f32)
-et [`embedded-f32-sqrt`](https://crates.io/crates/embedded-f32-sqrt).
+Designed for embedded targets (microcontrollers): no dependency on
+libc/libm, no allocation. The transcendental functions (`exp`, `sqrt`)
+are provided by [`embedded-exp-f32`](https://crates.io/crates/embedded-exp-f32)
+and [`embedded-f32-sqrt`](https://crates.io/crates/embedded-f32-sqrt).
 
 ## Installation
 
 ```toml
 [dependencies]
-embedded-laws-f32 = "0.1"
+embedded-laws-f32 = "0.2"
 ```
 
-## Fonctions disponibles
+## Available functions
 
-| Fonction | Description |
+| Function | Description |
 |---|---|
-| `gaussian_pdf(x, mu, sigma)` | Densité de la loi normale N(μ, σ²) |
-| `normal_cdf(x)` | Fonction de répartition de N(0,1) |
-| `normal_quantile(p)` | Quantile (inverse CDF) de N(0,1) |
-| `box_muller(u1, u2)` | Génère deux normales indépendantes à partir de deux uniformes |
-| `exponential_pdf(x, rate)` | Densité de la loi exponentielle |
+| `gaussian_pdf(x, mu, sigma)` | Density of the normal distribution N(μ, σ²) |
+| `normal_cdf(x)` | Cumulative distribution function of N(0,1) |
+| `normal_quantile(p)` | Quantile (inverse CDF) of N(0,1) |
+| `box_muller(u1, u2)` | Generates two independent normals from two uniforms |
+| `exponential_pdf(x, rate)` | Density of the exponential distribution |
 
-## Exemples
+## Examples
 
-### Densité gaussienne (PDF)
+### Gaussian density (PDF)
 
 ```rust
 use embedded_laws_f32::gaussian_pdf;
 
-// Densité de N(0, 1) en x = 0 : ≈ 0.39894228
+// Density of N(0, 1) at x = 0: ≈ 0.39894228
 let p = gaussian_pdf(0.0, 0.0, 1.0);
 ```
 
-### Fonction de répartition normale (CDF)
+### Normal cumulative distribution function (CDF)
 
 ```rust
 use embedded_laws_f32::normal_cdf;
 
-// P(X <= 1) pour X ~ N(0,1) : ≈ 0.8413447
+// P(X <= 1) for X ~ N(0,1): ≈ 0.8413447
 let p = normal_cdf(1.0);
 ```
 
@@ -54,35 +54,35 @@ let p = normal_cdf(1.0);
 ```rust
 use embedded_laws_f32::normal_quantile;
 
-// Valeur x telle que P(X <= x) = 0.975 : ≈ 1.96
+// Value x such that P(X <= x) = 0.975: ≈ 1.96
 let x = normal_quantile(0.975);
 ```
 
-### Génération de variables normales (Box-Muller)
+### Generating normal variables (Box-Muller)
 
 ```rust
 use embedded_laws_f32::box_muller;
 
-// u1, u2 : deux échantillons uniformes sur (0, 1), ex. venant d'un RNG matériel
+// u1, u2: two uniform samples on (0, 1), e.g. from a hardware RNG
 let (z1, z2) = box_muller(0.42, 0.13);
 ```
 
-### Densité exponentielle
+### Exponential density
 
 ```rust
 use embedded_laws_f32::exponential_pdf;
 
-// Densité en x = 0.5 pour un taux (lambda) de 2.0
+// Density at x = 0.5 for a rate (lambda) of 2.0
 let p = exponential_pdf(0.5, 2.0);
 ```
 
 ## no_std
 
-Ce crate est `#![no_std]` et ne fait aucune allocation. Il s'intègre
-directement dans un firmware `no_std` (ex. Embassy sur ESP32-C3) sans
-configuration supplémentaire.
+This crate is `#![no_std]` and performs no allocation. It integrates
+directly into a `no_std` firmware (e.g. Embassy on ESP32-C3) without
+any additional configuration.
 
-## Licence
+## License
 
 GPL-2.0-or-later
 
