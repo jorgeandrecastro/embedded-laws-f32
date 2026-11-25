@@ -2,7 +2,7 @@
 # GPL-2.0-or-later
 [package]
 name = "embedded-laws-f32"
-version = "0.3.0"
+version = "0.4.0"
 edition = "2024"
 authors = ["Jorge Andre Castro <georgeandrec@gmail.com>"]
 description = "Probability distributions (Gaussian, normal, exponential) in f32, no_std, without libm"
