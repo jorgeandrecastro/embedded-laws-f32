@@ -2,7 +2,7 @@
 # GPL-2.0-or-later
 [package]
 name = "embedded-laws-f32"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2024"
 authors = ["Jorge Andre Castro <georgeandrec@gmail.com>"]
 description = "Probability distributions (Gaussian, normal, exponential) in f32, no_std, without libm"
@@ -27,8 +27,9 @@ name = "basic"
 path = "test/basic.rs"
 
 [dependencies]
-embedded-exp-f32 = "0.2"  # e^x in f32, no_std
-embedded-f32-sqrt = "0.2" # sqrt in f32, no_std
+embedded-exp-f32 = "0.2"
+embedded-f32-sqrt = "0.2"
+embedded-trig-f32 = { version = "0.3", default-features = false }
 
 [features]
 # No features needed for now: all functions depend only on core

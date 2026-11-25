@@ -16,7 +16,7 @@ and [`embedded-f32-sqrt`](https://crates.io/crates/embedded-f32-sqrt).
 
 ```toml
 [dependencies]
-embedded-laws-f32 = "0.2"
+embedded-laws-f32 = "0.3"
 ```
 
 ## Available functions
