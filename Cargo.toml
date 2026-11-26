@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Jorge Andre Castro
 [package]
 name = "embedded-laws-f32"
-version = "0.5.0"
+version = "0.6.0"
 edition = "2024"
 authors = ["Jorge Andre Castro <georgeandrec@gmail.com>"]
 description = "Probability distributions (Gaussian, normal, exponential) in f32, no_std, without libm"
@@ -26,7 +26,7 @@ name = "basic"
 path = "test/basic.rs"
 
 [dependencies]
-embedded-exp-f32 = "0.2"
+embedded-exp-f32 = "0.3"
 embedded-f32-sqrt = "0.2"
 embedded-trig-f32 = { version = "0.4", default-features = false }
 

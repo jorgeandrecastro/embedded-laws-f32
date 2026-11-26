@@ -19,7 +19,7 @@ libc/libm, no allocation. The transcendental functions are provided by
 
 ```toml
 [dependencies]
-embedded-laws-f32 = "0.5"
+embedded-laws-f32 = "0.6"
 ```
 
 ## Available laws

@@ -4,9 +4,9 @@ version = 4
 
 [[package]]
 name = "embedded-exp-f32"
-version = "0.2.0"
+version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "36d7117264debe6c8e47e4eb0819e717a809c085f51eac6ae49995046de98699"
+checksum = "459a2657dc438653a3371369f0d17e684f8834b60726c3e63927dc286e4626d8"
 
 [[package]]
 name = "embedded-f32-sqrt"
@@ -16,7 +16,7 @@ checksum = "2cb34de8cdbd96b4cdd81ebf6d45946f56cbf5c5e98b127e833af8a9628d015d"
 
 [[package]]
 name = "embedded-laws-f32"
-version = "0.5.0"
+version = "0.6.0"
 dependencies = [
  "embedded-exp-f32",
  "embedded-f32-sqrt",
