@@ -1,12 +1,11 @@
 # Copyright (C) 2026 Jorge Andre Castro
-# GPL-2.0-or-later
 [package]
 name = "embedded-laws-f32"
-version = "0.4.0"
+version = "0.5.0"
 edition = "2024"
 authors = ["Jorge Andre Castro <georgeandrec@gmail.com>"]
 description = "Probability distributions (Gaussian, normal, exponential) in f32, no_std, without libm"
-license = "GPL-2.0-or-later"
+license = "MIT OR Apache-2.0"
 repository = "https://github.com/jorgeandrecastro/embedded-laws-f32"
 readme = "README.md"
 keywords = ["no_std", "embedded", "probability", "gaussian", "f32"]
@@ -29,7 +28,7 @@ path = "test/basic.rs"
 [dependencies]
 embedded-exp-f32 = "0.2"
 embedded-f32-sqrt = "0.2"
-embedded-trig-f32 = { version = "0.3", default-features = false }
+embedded-trig-f32 = { version = "0.4", default-features = false }
 
 [features]
 # No features needed for now: all functions depend only on core
