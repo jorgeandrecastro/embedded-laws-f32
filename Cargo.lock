@@ -15,11 +15,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2cb34de8cdbd96b4cdd81ebf6d45946f56cbf5c5e98b127e833af8a9628d015d"
 
 [[package]]
+name = "embedded-f32-sqrt"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "00ae011bd9ea525b94670f670718cc5d9e19c84168ea55350a52416badc142a9"
+
+[[package]]
 name = "embedded-laws-f32"
-version = "0.6.0"
+version = "0.7.0"
 dependencies = [
  "embedded-exp-f32",
- "embedded-f32-sqrt",
+ "embedded-f32-sqrt 1.0.0",
  "embedded-trig-f32",
 ]
 
@@ -29,5 +35,5 @@ version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c70d5158b479b56dd85b7f74a4c7e23e6ef60e54a692843b4c9d1480297291e8"
 dependencies = [
- "embedded-f32-sqrt",
+ "embedded-f32-sqrt 0.2.0",
 ]
